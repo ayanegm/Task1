@@ -221,3 +221,28 @@ print(f"YOLO (yolo26n) finished in {elapsed:.1f}s")
 print(f"mAP50-95: {scores['map'].item():.4f} | mAP50: {scores['map_50'].item():.4f}")
 #YOLO (yolo26n) finished in 4.1s
 #mAP50-95: 0.3938 | mAP50: 0.5023
+######################################
+
+#mAP50 (map_50): Uses a lenient overlap threshold of 50% IoU (0.50). A box that roughly covers the object still counts as a hit. Because the bar is lower, mAP50 scores are higher.
+
+#mAP50-95 (map): Averages Average Precision across 10 strict IoU thresholds from 50% to 95% in steps of 5% (0.50, 0.55, ..., 0.95). To score high here, the model must draw tight, well-aligned bounding boxes, not just roughly locate the object. Because strict alignment is harder, mAP50-95 is lower than mAP50 for every detector.
+#########################
+#Fastest to Slowest (Inference Time on 128 images):
+
+#YOLO (yolo26n) — 4.1s (Fastest)
+
+#SSD300 — 7.2s
+
+#Mask R-CNN — 20.7s
+
+#Faster R-CNN — 21.9s (Slowest)
+
+#Most Accurate to Least Accurate (mAP50-95):
+
+#Faster R-CNN — 0.5739 (Highest accuracy)
+
+#Mask R-CNN — 0.5109
+
+#YOLO (yolo26n) — 0.3938
+
+#SSD300 — 0.3286 (Lowest tight-box accuracy)
